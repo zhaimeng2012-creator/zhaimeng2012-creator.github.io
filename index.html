@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>翟猛 - 企业培训讲师 | AI应用专家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1a1a2e;
+      --accent: #e94560;
+      --accent2: #0f3460;
+      --gold: #f0c040;
+      --text: #2c2c2c;
+      --text-light: #666;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 0 2rem;
+    }
+
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    nav .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    nav .logo span { color: var(--accent); }
+
+    nav .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav .nav-links a:hover { color: var(--accent); }
+
+    /* 首屏 Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent2) 100%);
+      color: white;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(233,69,96,0.15);
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(240,192,64,0.1);
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 0.35rem 1.2rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .hero h1 .highlight {
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .hero-stats .stat {
+      text-align: center;
+    }
+
+    .hero-stats .stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .hero-stats .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    /* 资质卡片 */
+    .credentials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cred-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cred-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .cred-card .cred-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cred-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .cred-card p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* 课程模块 */
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .course-card:hover { transform: translateY(-4px); }
+
+    .course-header {
+      padding: 1.5rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .course-header.ai { background: linear-gradient(135deg, var(--accent), #ff6b6b); }
+    .course-header.talent { background: linear-gradient(135deg, var(--accent2), #3a7bd5); }
+    .course-header.trainer { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+
+    .course-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .course-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .course-body li {
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .course-body li:last-child { border-bottom: none; }
+
+    .course-body li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.55rem;
+    }
+
+    /* 客户展示 */
+    .clients-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .client-tag {
+      background: var(--white);
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .client-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* 教学风格 */
+    .style-section {
+      background: var(--white);
+    }
+
+    .style-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .style-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .style-item .icon-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .style-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .style-item p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .icon-1 { background: #fff0f0; }
+    .icon-2 { background: #f0f4ff; }
+    .icon-3 { background: #fff8e6; }
+    .icon-4 { background: #f0fff4; }
+
+    /* CTA 区域 */
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: #d63040;
+      transform: translateY(-2px);
+    }
+
+    /* 页脚 */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
+    footer a:hover { color: white; }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-stats .stat-num { font-size: 1.6rem; }
+      nav .nav-links { display: none; }
+      .courses { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">翟猛<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#courses">课程体系</a></li>
+        <li><a href="#clients">服务客户</a></li>
+        <li><a href="#style">教学风格</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">ISODC 注册国际职业培训师</div>
+      <h1>让 AI 真正成为<br><span class="highlight">企业效能加速器</span></h1>
+      <p class="subtitle">翟猛，企业培训讲师、AI应用专家。用扎实的体系、接地气的方式，帮企业和个人真正用好人工智能。</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">1000+</div>
+          <div class="stat-label">授课场次</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label">投诉记录</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">专业认证</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资质 -->
+  <section id="about">
+    <div class="section-inner">
+      <h2 class="section-title">专业资质</h2>
+      <p class="section-desc">多领域认证背书，确保培训质量有据可循</p>
+      <div class="credentials">
+        <div class="cred-card">
+          <div class="cred-icon">&#x1F4DA;</div>
+          <h3>国际职业培训师</h3>
+          <p>ISODC 注册国际职业培训师<br>国内企业培训师（高级）</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon">&#x1F916;</div>
+          <h3>AI 应用专家</h3>
+          <p>蚂蚁集团智能体工程师<br>Datawhale 智能体工程师<br>人工智能训练师（高级）</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon">&#x1F3AF;</div>
+          <h3>职业发展顾问</h3>
+          <p>NCDA 国际生涯发展咨询师<br>中国 TA 协会应用顾问</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon">&#x1F3C5;</div>
+          <h3>领导力认证</h3>
+          <p>教练领导力认证讲师<br>引导式培训认证讲师<br>讯飞星火提示词工程师</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 课程体系 -->
+  <section id="courses" class="style-section">
+    <div class="section-inner">
+      <h2 class="section-title">课程体系</h2>
+      <p class="section-desc">三大方向覆盖企业培训核心需求</p>
+      <div class="courses">
+        <div class="course-card">
+          <div class="course-header ai">企业 AI 应用</div>
+          <div class="course-body">
+            <ul>
+              <li>应用 AI — 基于工作场景的 AI 工具流程优化</li>
+              <li>初识 AI — 人工智能如何提升企业效率</li>
+              <li>部署 AI — 基于效率提升与数据安全的本地化部署</li>
+            </ul>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-header talent">企业骨干培养</div>
+          <div class="course-body">
+            <ul>
+              <li>全脑思维 — 思维导图助力思维断舍离</li>
+              <li>演讲表达 — 工作演讲表达助力职场加分</li>
+              <li>思维之剑 — 职场问题分析与解决</li>
+              <li>汇报表达 — 360 度工作沟通</li>
+            </ul>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-header trainer">内训师培养</div>
+          <div class="course-body">
+            <ul>
+              <li>手中有课 — 内训课程设计与开发</li>
+              <li>讲中有法 — 内训师授课技巧及课堂呈现</li>
+              <li>组织传承 — 岗位经验萃取</li>
+              <li>微课设计制作</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务客户 -->
+  <section id="clients">
+    <div class="section-inner">
+      <h2 class="section-title">服务客户</h2>
+      <p class="section-desc">覆盖金融、通讯、建筑、电力、互联网等多个行业</p>
+      <div class="clients-grid">
+        <span class="client-tag">中国农业银行</span>
+        <span class="client-tag">中国建设银行</span>
+        <span class="client-tag">中国银行</span>
+        <span class="client-tag">中国工商银行</span>
+        <span class="client-tag">招商银行</span>
+        <span class="client-tag">中国移动</span>
+        <span class="client-tag">中国联通</span>
+        <span class="client-tag">中国电信</span>
+        <span class="client-tag">中国铁塔</span>
+        <span class="client-tag">中建一局</span>
+        <span class="client-tag">中建三局</span>
+        <span class="client-tag">国家电网</span>
+        <span class="client-tag">南方电网</span>
+        <span class="client-tag">阿里巴巴</span>
+        <span class="client-tag">滴滴出行</span>
+        <span class="client-tag">小米集团</span>
+        <span class="client-tag">京东</span>
+        <span class="client-tag">茅台集团</span>
+        <span class="client-tag">青岛大学</span>
+        <span class="client-tag">香港中文大学（深圳）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教学风格 -->
+  <section id="style" class="style-section">
+    <div class="section-inner">
+      <h2 class="section-title">教学风格</h2>
+      <p class="section-desc">以效能为导向，让学习真正发生</p>
+      <div class="style-features">
+        <div class="style-item">
+          <div class="icon-circle icon-1">&#x1F4D6;</div>
+          <h3>体系扎实</h3>
+          <p>逻辑清晰，结构严谨，每个模块都有明确目标和可衡量的学习成果</p>
+        </div>
+        <div class="style-item">
+          <div class="icon-circle icon-2">&#x1F4AC;</div>
+          <h3>醍醐灌顶</h3>
+          <p>一针见血指出问题本质，用最短的时间讲透最核心的知识点</p>
+        </div>
+        <div class="style-item">
+          <div class="icon-circle icon-3">&#x1F3AF;</div>
+          <h3>落地实用</h3>
+          <p>所有内容基于真实工作场景，学完即用，不讲空话套话</p>
+        </div>
+        <div class="style-item">
+          <div class="icon-circle icon-4">&#x1F91D;</div>
+          <h3>多维互动</h3>
+          <p>节奏明快，气氛活跃，线上线下都能保持高参与度</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <h2>开启 AI 赋能之旅</h2>
+    <p>企业培训、课程定制、AI 应用咨询，欢迎联系洽谈</p>
+    <a href="mailto:zhaimeng2012@gmail.com" class="cta-btn">联系翟猛老师</a>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>&copy; 2026 翟猛 | 企业培训讲师 · AI应用专家</p>
+    <p style="margin-top:0.5rem;">
+      <a href="https://github.com/zhaimeng2012-creator" target="_blank">GitHub</a> ·
+      <a href="mailto:zhaimeng2012@gmail.com">邮箱</a>
+    </p>
+  </footer>
+
+</body>
+</html>
